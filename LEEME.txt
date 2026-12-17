@@ -1,0 +1,81 @@
+﻿PRUEBA TÉCNICA DE VOZ
+=====================
+
+Comprueba si un teléfono común puede reconocer inglés hablado sin conexión y sin
+guardar la voz. Es solo para ADULTOS voluntarios: antes de incluir a menores se
+necesita la aprobación ética y el consentimiento correspondiente.
+
+
+1. REVISARLA EN SU COMPUTADORA (Windows)
+----------------------------------------
+1. Descomprima la carpeta.
+2. Abra esa carpeta, escriba  cmd  en la barra de direcciones y pulse Enter.
+3. Escriba:   py herramientas/servidor_local.py
+4. Abra  http://localhost:8080  en Chrome o Edge.
+
+Abrir index.html con doble clic no funciona: el navegador no permite el micrófono.
+
+
+2. PUBLICARLA GRATIS PARA LOS TELÉFONOS (GitHub Pages)
+------------------------------------------------------
+Los teléfonos solo permiten el micrófono en direcciones que empiezan con https.
+
+1. Entre a github.com con su cuenta y cree un repositorio público,
+   por ejemplo  prueba-voz.
+2. Elija "uploading an existing file" y arrastre TODO el contenido de esta
+   carpeta (no la carpeta misma). Pulse "Commit changes".
+3. En el repositorio: Settings > Pages. En "Branch" elija  main  y  / (root),
+   y pulse "Save".
+4. Tras unos minutos la dirección será:
+   https://SU-USUARIO.github.io/prueba-voz/
+
+El repositorio será público: no suba ahí resultados ni listas de participantes.
+
+
+3. CÓMO APLICARLA
+-----------------
+Equipos sugeridos: un iPhone y al menos dos Android de gama media o baja.
+Abra la dirección en Safari (iPhone) o Chrome (Android), con wifi.
+
+1. Escriba un código (V01, V02...), nunca un nombre, y descargue la prueba.
+2. iPhone: Compartir > Agregar a inicio. Android: menú > Agregar a la pantalla
+   principal. Ábrala desde ese ícono. En iPhone, la aplicación del ícono guarda
+   sus archivos por separado, así que puede pedir la descarga otra vez.
+3. Active el MODO AVIÓN, cierre la aplicación y vuelva a abrirla. Debe decir
+   "Sin conexión" y funcionar igual.
+4. Haga cada tarea dos veces con una respuesta propia. Después de cada intento,
+   responda si la aplicación entendió lo que dijo.
+5. En la tarea 2, diga también esta frase CON SU ERROR, tal como está:
+      You should visit the beach because is beautiful.
+   En la tarea 3, diga:
+      I go to San Diego yesterday to visit my aunt.
+   Anote si la aplicación muestra el error o lo "corrige" sola. Si lo corrige,
+   marque "Casi".
+6. En "Datos de la prueba", pulse "Compartir resultados".
+
+
+4. QUÉ DECIDE ESTA PRUEBA
+-------------------------
+- ¿Abre y funciona en modo avión en todos los equipos?
+- ¿Responde en 5 segundos o menos en 9 de cada 10 intentos?
+- ¿Cuántas frases entendió bien con acentos reales de la región?
+- ¿Muestra los errores de gramática o los corrige sin avisar?
+
+
+5. SI QUIERE CAMBIAR ALGO
+-------------------------
+- Tareas, mensajes y límites:   js/tareas.js
+- Después de cualquier cambio:  py herramientas/actualizar_lista.py
+  (sin este paso, los teléfonos seguirán usando la versión anterior)
+- Para comprobar las reglas, con Node instalado:
+  node herramientas/probar_reglas.mjs
+
+
+PRIVACIDAD
+----------
+El audio se queda en la memoria mientras se analiza y luego se borra. La
+aplicación solo guarda en el teléfono el código, los tiempos, la confianza y el
+tipo de orientación; no guarda las frases. Los resultados salen únicamente si el
+voluntario pulsa "Compartir resultados" o "Copiar".
+
+Las licencias de los componentes incluidos están en la carpeta  licencias.

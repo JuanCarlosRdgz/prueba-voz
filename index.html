@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba técnica de voz</title>
+<!-- Candado de privacidad: la página solo puede comunicarse con su propio sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#2a1136">
+<meta name="apple-mobile-web-app-title" content="Prueba de voz">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+  <h1>Prueba técnica de voz</h1>
+  <p id="red" role="status">Con conexión</p>
+</header>
+
+<main>
+  <!-- 1. Descarga inicial -->
+  <section id="preparar">
+    <h2>Antes de empezar</h2>
+    <p>Esta prueba revisa si tu teléfono puede reconocer inglés hablado por sí solo. Tu voz se analiza aquí y se borra enseguida: no se guarda ni se envía.</p>
+    <label for="codigo">Código de voluntario</label>
+    <input id="codigo" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Por ejemplo, V01" aria-describedby="nota-codigo">
+    <p class="nota" id="nota-codigo">No escribas tu nombre.</p>
+    <button id="descargar" class="principal" type="button" disabled>Descargar la prueba</button>
+    <div id="avance" hidden>
+      <progress id="barra" max="100" value="0" aria-label="Avance de la descarga"></progress>
+      <p id="avance-texto" role="status"></p>
+    </div>
+    <p class="nota">Son unos <span id="tamano">40</span> MB y se descargan una sola vez. Conviene usar wifi.</p>
+  </section>
+
+  <!-- 2. Tarea oral -->
+  <section id="practica" hidden>
+    <nav id="pestanas" aria-label="Tareas"></nav>
+
+    <div class="escena">
+      <p id="personaje"></p>
+      <blockquote id="dice" lang="en"></blockquote>
+      <button id="escuchar" type="button" hidden>Escuchar</button>
+    </div>
+
+    <p id="instruccion"></p>
+
+    <div class="microfono">
+      <button id="grabar" type="button" aria-describedby="estado">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+        <span id="grabar-texto">Hablar</span>
+      </button>
+      <p id="estado" role="status">Toca para hablar y vuelve a tocar al terminar.</p>
+    </div>
+
+    <div id="resultado" hidden tabindex="-1">
+      <h2 id="titulo"></h2>
+      <p id="mensaje"></p>
+      <ul id="prioridades"></ul>
+      <button id="reintentar" class="principal" type="button">Intentar otra vez</button>
+
+      <div class="control">
+        <p>La aplicación entendió: <q id="transcripcion" lang="en"></q></p>
+        <fieldset id="acierto">
+          <legend>¿Eso fue lo que dijiste?</legend>
+          <button type="button" data-valor="si">Sí</button>
+          <button type="button" data-valor="casi">Casi</button>
+          <button type="button" data-valor="no">No</button>
+        </fieldset>
+        <p id="gracias" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Datos para el equipo -->
+  <details id="datos" hidden>
+    <summary>Datos de la prueba</summary>
+    <dl id="resumen"></dl>
+    <p class="nota">Se guardan tiempos y resultados con tu código. No se guardan el audio ni las frases que dijiste.</p>
+    <div class="botones">
+      <button id="compartir" type="button">Compartir resultados</button>
+      <button id="copiar" type="button">Copiar</button>
+      <button id="borrar" type="button">Borrar mis datos</button>
+    </div>
+    <p id="aviso-datos" role="status"></p>
+  </details>
+
+  <p id="error" role="alert" hidden></p>
+</main>
+
+<noscript>Esta prueba necesita JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

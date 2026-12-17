@@ -1,0 +1,4 @@
+Componentes de terceros incluidos en esta carpeta:
+- Modelo Moonshine Tiny (inglés), del paquete @moonshine-ai/moonshine-js 0.1.29. Licencia MIT.
+- onnxruntime-web 1.22.0, de Microsoft. Licencia MIT (https://github.com/microsoft/onnxruntime/blob/main/LICENSE).
+- llama-tokenizer-js 1.2.2. Licencia MIT.

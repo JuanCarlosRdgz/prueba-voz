@@ -1,0 +1,73 @@
+{
+ "version": "voz-090a10b584",
+ "archivos": [
+  {
+   "ruta": "index.html",
+   "bytes": 4041
+  },
+  {
+   "ruta": "manifest.webmanifest",
+   "bytes": 394
+  },
+  {
+   "ruta": "css/estilos.css",
+   "bytes": 5550
+  },
+  {
+   "ruta": "js/app.js",
+   "bytes": 17553
+  },
+  {
+   "ruta": "js/audio.js",
+   "bytes": 4470
+  },
+  {
+   "ruta": "js/captura-worklet.js",
+   "bytes": 648
+  },
+  {
+   "ruta": "js/reconocedor.js",
+   "bytes": 3941
+  },
+  {
+   "ruta": "js/tareas.js",
+   "bytes": 8895
+  },
+  {
+   "ruta": "motor/llama-tokenizer.js",
+   "bytes": 676487
+  },
+  {
+   "ruta": "motor/ort-wasm-simd-threaded.mjs",
+   "bytes": 20856
+  },
+  {
+   "ruta": "motor/ort-wasm-simd-threaded.wasm",
+   "bytes": 11210254
+  },
+  {
+   "ruta": "motor/ort.wasm.min.mjs",
+   "bytes": 48259
+  },
+  {
+   "ruta": "modelo/decoder_model_merged.onnx",
+   "bytes": 20243286
+  },
+  {
+   "ruta": "modelo/encoder_model.onnx",
+   "bytes": 7937661
+  },
+  {
+   "ruta": "iconos/icono-180.png",
+   "bytes": 3815
+  },
+  {
+   "ruta": "iconos/icono-192.png",
+   "bytes": 4213
+  },
+  {
+   "ruta": "iconos/icono-512.png",
+   "bytes": 14291
+  }
+ ]
+}
